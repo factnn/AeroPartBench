@@ -1,0 +1,163 @@
+version: 1
+reference:
+  q: 756.177
+  rho: 1.225
+  u_inf: 35.14
+  a_ref_source: geo_ref_{i}.csv (aRef)
+  count: 0.001
+valid_cell:
+  require_area_positive: true
+  require_finite: true
+part_labels:
+  ids:
+    not_wall: 0
+    BodyA-Pillar: 1
+    BodyDoorhandles: 2
+    BodyFasciafront1: 3
+    BodyFasciafront2: 4
+    BodyFender: 5
+    BodyHeadlamps: 6
+    BodyHood: 7
+    BodyRear: 8
+    BodyRearAccess: 9
+    BodyRocker: 10
+    BodyRoof: 11
+    BodySide: 12
+    BodyWindowSide: 13
+    BodyWindowfront: 14
+    BodyWindowfrontframe: 15
+    BodyWindowsideframe: 16
+    BrakeDiscfront: 17
+    BrakeDiscrear: 18
+    CTRL_SURFACE_Outlet: 19
+    CTRL_SURFACE_Wheelhouse_LHS: 20
+    CTRL_SURFACE_Wheelshouse_RHS: 21
+    ClosedGrillLowerInsert: 22
+    ClosedGrillUpperInsert: 23
+    EngineUndershield: 24
+    ExhaustSystem1: 25
+    ExhaustSystem2: 26
+    ExhaustSystem3: 27
+    Mirrors1: 28
+    Mirrors2: 29
+    NotchbackB-Pillar: 30
+    NotchbackBodyside: 31
+    NotchbackC-Pillar: 32
+    NotchbackRoof: 33
+    NotchbackTrunk: 34
+    NotchbackWindowrear: 35
+    NotchbackWindowrearframe: 36
+    NotchbackWindowside: 37
+    NotchbackWindowsideframe: 38
+    OCDADetailedUnderbody: 39
+    Powertrain: 40
+    Rimsfront: 41
+    Rimsrear: 42
+    TirePlinthfront: 43
+    TirePlinthrear: 44
+    Tiresfront: 45
+    Tiresrear: 46
+    WheelSupportfront1: 47
+    WheelSupportfront2: 48
+    WheelSupportrear: 49
+rois:
+  rear_base:
+    role: primary
+    part:
+      include:
+      - BodyRear
+      - BodyRearAccess
+      - BodyRocker
+      - BodySide
+      - NotchbackB-Pillar
+      - NotchbackBodyside
+      - NotchbackC-Pillar
+      - NotchbackTrunk
+      - NotchbackWindowrear
+      - NotchbackWindowrearframe
+      require:
+        x_n_min: 0.75
+        n_x_max: -0.5
+  wheel:
+    role: primary
+    part:
+      include:
+      - Rimsfront
+      - Rimsrear
+      - Tiresfront
+      - Tiresrear
+      - BrakeDiscfront
+      - BrakeDiscrear
+      - TirePlinthfront
+      - TirePlinthrear
+      - WheelSupportfront1
+      - WheelSupportfront2
+      - WheelSupportrear
+  underbody:
+    role: primary
+    part:
+      include:
+      - OCDADetailedUnderbody
+      - EngineUndershield
+  mirror:
+    role: extended
+    part:
+      include:
+      - Mirrors1
+      - Mirrors2
+  exhaust:
+    role: extended
+    part:
+      include:
+      - ExhaustSystem1
+      - ExhaustSystem2
+      - ExhaustSystem3
+  engine_bay:
+    role: extended
+    part:
+      include:
+      - Powertrain
+  front_intake:
+    role: extended
+    part:
+      include:
+      - ClosedGrillLowerInsert
+      - ClosedGrillUpperInsert
+  ctrl_surface:
+    role: extended
+    part:
+      include:
+      - CTRL_SURFACE_Outlet
+      - CTRL_SURFACE_Wheelhouse_LHS
+      - CTRL_SURFACE_Wheelshouse_RHS
+  body_other:
+    role: extended
+    part:
+      include:
+      - BodyA-Pillar
+      - BodyDoorhandles
+      - BodyFasciafront1
+      - BodyFasciafront2
+      - BodyFender
+      - BodyHeadlamps
+      - BodyHood
+      - BodyRoof
+      - BodyWindowSide
+      - BodyWindowfront
+      - BodyWindowfrontframe
+      - BodyWindowsideframe
+      - NotchbackRoof
+      - NotchbackWindowside
+      - NotchbackWindowsideframe
+      - BodyRear
+      - BodyRearAccess
+      - BodyRocker
+      - BodySide
+      - NotchbackB-Pillar
+      - NotchbackBodyside
+      - NotchbackC-Pillar
+      - NotchbackTrunk
+      - NotchbackWindowrear
+      - NotchbackWindowrearframe
+      exclude_roi:
+      - rear_base

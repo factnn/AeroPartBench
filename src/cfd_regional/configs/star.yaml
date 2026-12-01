@@ -1,0 +1,69 @@
+version: 1
+reference:
+  q: 1000.0
+  rho: 1.25
+  u_inf: 40.0
+  a_ref_source: frontal_area_{style}.csv
+  count: 0.001
+valid_cell:
+  require_area_positive: true
+  require_finite: true
+part_labels:
+  ids:
+    not_wall: 0
+    wheel_front: 1
+    wheel_rear: 2
+    body: 3
+    underbody: 4
+    rear_style: 5
+    exhaust: 6
+    mirror: 7
+    engine_bay_trim: 8
+    engine_gearbox: 9
+    front_grills: 10
+rois:
+  rear_base:
+    role: primary
+    part:
+      include:
+      - body
+      - rear_style
+      require:
+        x_n_min: 0.75
+        n_x_max: -0.5
+  wheel:
+    role: primary
+    part:
+      include:
+      - wheel_front
+      - wheel_rear
+  underbody:
+    role: primary
+    part:
+      include:
+      - underbody
+  mirror:
+    role: extended
+    part:
+      include:
+      - mirror
+  front_intake:
+    role: extended
+    part:
+      include:
+      - front_grills
+  engine_bay:
+    role: extended
+    part:
+      include:
+      - engine_bay_trim
+      - engine_gearbox
+      - exhaust
+  body_other:
+    role: extended
+    part:
+      include:
+      - body
+      - rear_style
+      exclude_roi:
+      - rear_base

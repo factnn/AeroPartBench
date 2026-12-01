@@ -1,8 +1,40 @@
 # 汽车气动区域评估与训练
 
-[English](README.md)
+[English](README.md) · [快速开始](#快速开始)
 
 给 PyTorch 气动预测模型加上指定部件的压力损失，并评估该部件的压力和力误差。
+
+## DrivAerStar 测试结果
+
+在 1,400 辆 DrivAerStar 测试车上，车轮指导降低了车轮压力和车轮力误差。同一模型的各组
+从同一份权重出发，各续训十轮。压力权重按验证集车轮压力 RMSE 选定，车轮力单独用于测试评估。
+
+| 模型 | 对照 | 车轮压力 RMSE 降幅 | 车轮力 MAE 降幅 |
+| --- | --- | ---: | ---: |
+| Transolver | 普通续训 | 4.92% | 7.46% |
+| Transolver | 全表面压力加权 | 2.86% | 4.97% |
+| PointNet | 普通续训 | 3.67% | 2.76% |
+| PointNet | 全表面压力加权 | 2.58% | 3.68% |
+
+在另一组匹配实验中，相比普通续训，前进气口指导将适配版 Transolver 的进气口力 MAE
+从 **1.248 N 降至 0.571 N**。
+
+![普通续训和车轮指导的轮区压力误差](assets/wheel-pressure-fields.png)
+
+*同一辆 CFD 测试车在等预算续训后的轮区压力误差。上排是 Transolver，下排是 PointNet。
+最右列显示绝对误差变化，蓝色表示误差变小。*
+
+<details>
+<summary>查看完整测试集的逐车压力误差改善分布</summary>
+
+![逐车车轮压力 RMSE 降幅分布](assets/wheel-pressure-distributions.png)
+
+*分别以普通续训和全表面压力加权为对照，正值表示车轮指导的压力误差更低。*
+
+</details>
+
+以上结果和图来自论文 *Error Dilution and Cancellation in the Evaluation of Neural
+Aerodynamics* 第 4.4 节及图 2、图 6。
 
 ## 快速开始
 

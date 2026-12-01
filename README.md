@@ -1,9 +1,46 @@
 # Regional CFD Benchmark
 
-[简体中文](README_CN.md)
+[简体中文](README_CN.md) · [Quick start](#quick-start)
 
 Add a region-specific pressure loss to a PyTorch aerodynamic model and measure
 the resulting changes in pressure and force errors on vehicle components.
+
+## Training results on DrivAerStar
+
+Wheel guidance reduced both wheel pressure and wheel force errors on 1,400
+DrivAerStar test vehicles. Within each adapted model, the runs started from the
+same weights and trained for ten more epochs. Validation wheel pressure RMSE
+selected the pressure weights. Wheel force served as a separate test metric.
+
+| Model | Compared with | Wheel pressure RMSE reduction | Wheel force MAE reduction |
+| --- | --- | ---: | ---: |
+| Transolver | Ordinary continuation | 4.92% | 7.46% |
+| Transolver | Whole-surface pressure weighting | 2.86% | 4.97% |
+| PointNet | Ordinary continuation | 3.67% | 2.76% |
+| PointNet | Whole-surface pressure weighting | 2.58% | 3.68% |
+
+In a separate matched comparison, guiding the front intake reduced the adapted
+Transolver's intake-force MAE from **1.248 N to 0.571 N** relative to ordinary
+continuation.
+
+![Wheel pressure errors for ordinary continuation and wheel guidance](assets/wheel-pressure-fields.png)
+
+*Wheel pressure errors on one CFD test vehicle after equal-budget continuation.
+Transolver is on the top row and PointNet on the bottom. The last column shows
+the change in absolute error, with blue indicating a reduction.*
+
+<details>
+<summary>Pressure improvements across the full test set</summary>
+
+![Distributions of per-vehicle wheel pressure RMSE reductions](assets/wheel-pressure-distributions.png)
+
+*Per-vehicle wheel pressure RMSE reduction relative to ordinary continuation or
+whole-surface pressure weighting. Positive values favor wheel guidance.*
+
+</details>
+
+The results and figures are from Section 4.4 and Figures 2 and 6 of *Error
+Dilution and Cancellation in the Evaluation of Neural Aerodynamics*.
 
 ## Quick start
 

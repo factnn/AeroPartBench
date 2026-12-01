@@ -85,3 +85,8 @@ The [data guide](docs/datasets.md) lists the VTK fields and prediction arrays.
 | [`tests/`](tests/) | Unit tests |
 
 Run the checks with `python -m unittest discover -s tests -v`.
+
+## License
+
+This project uses the [MIT License](LICENSE). Datasets and pretrained models
+are subject to their respective upstream licenses.

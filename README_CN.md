@@ -80,3 +80,7 @@ cfd-regional score vehicle.npz --dataset star --units Pa --output vehicle_scores
 | [`tests/`](tests/) | 单元测试 |
 
 运行 `python -m unittest discover -s tests -v` 检查环境。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。数据集和预训练模型遵循各自的上游许可。

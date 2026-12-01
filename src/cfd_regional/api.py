@@ -87,6 +87,23 @@ def score_case(pred, truth, coords, normals, area, part_id, a_ref, *,
     return rec
 
 
+def score_npz(path, *, dataset="star", units="coef", q=None):
+    """Score one aligned NPZ file and return the same metrics as ``score_case``."""
+    fields = ("pred", "truth", "coords", "normals", "area", "part_id", "a_ref")
+    archive = np.load(path, allow_pickle=False)
+    if not isinstance(archive, np.lib.npyio.NpzFile):
+        raise ValueError("Expected an NPZ archive.")
+    with archive as case:
+        missing = [field for field in fields if field not in case.files]
+        if missing:
+            raise ValueError(f"Missing NPZ arrays: {', '.join(missing)}")
+        values = {field: case[field] for field in fields}
+        if values["a_ref"].size != 1:
+            raise ValueError("a_ref must be a scalar.")
+        values["a_ref"] = float(values["a_ref"].item())
+        return score_case(**values, dataset=dataset, units=units, q=q, mask=case.get("mask"))
+
+
 def aggregate(records):
     """Mean and median per-vehicle metrics; never drop undefined values.
 

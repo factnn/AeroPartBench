@@ -4,14 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cfd-regional-benchmark"
-version = "0.3.3"
-description = "Regional field and force evaluation for neural aerodynamics"
+version = "0.4.0"
+description = "Regional training and field and force evaluation for neural aerodynamics"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "PyYAML>=6"]
 
 [project.optional-dependencies]
 drivaerstar = ["scipy>=1.10", "pyvista>=0.44"]
+training = ["torch>=2.0"]
 
 [project.scripts]
 cfd-regional = "cfd_regional.cli:main"

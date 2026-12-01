@@ -29,7 +29,7 @@ the same CPU CLI used for the synthetic example.
 
 ```bash
 python -m pip install '.[drivaerstar]'
-python examples/drivaerstar_vehicle.py \
+python examples/evaluation/drivaerstar_vehicle.py \
     --mesh vehicle.vtk --samples predictions.npz --output outputs/vehicle.npz
 cfd-regional outputs/vehicle.npz --dataset star --units Pa --output outputs/vehicle.json
 ```

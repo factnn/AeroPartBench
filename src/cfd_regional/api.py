@@ -15,17 +15,7 @@ def dataset_config(dataset):
     return load_config(Path(__file__).parent / "configs" / DATASETS[dataset])
 
 
-def score_case(pred, truth, coords, normals, area, part_id, a_ref, *,
-               dataset="star", units="coef", q=None, mask=None):
-    """Score one vehicle. Fields are [N,4]: pressure and body-force wall shear.
-
-    Normals must be inward unit vectors. ``part_id`` uses the dataset's supplied
-    label dictionary. Use units="coef" for Cp and body-force Cf, or "Pa"
-    for gauge pressure and body-force wall shear in pascals.
-    Returns per-vehicle metrics; undefined relative errors remain NaN in Python.
-    """
-    cfg = dataset_config(dataset)
-    q = float(cfg["reference"]["q"] if q is None else q)
+def _component_masks(coords, normals, area, part_id, cfg, mask):
     coords, normals, area = (np.asarray(x, dtype=np.float64)
                              for x in (coords, normals, area))
     if area.ndim != 1 or coords.shape != (len(area), 3) or normals.shape != coords.shape:
@@ -51,7 +41,31 @@ def score_case(pred, truth, coords, normals, area, part_id, a_ref, *,
     memberships = np.stack(list(masks.values())).sum(axis=0)
     if not np.all(memberships[valid] == 1):
         raise ValueError("regions must partition every valid cell exactly once")
-    rec = _core.evaluate_case(pred, truth, coords, normals, area, labels, a_ref,
+    return masks
+
+
+def component_masks(coords, normals, area, part_id, *, dataset="star", mask=None):
+    """Build the scorer's boolean component masks for one vehicle.
+
+    Pass the same surface geometry, cell labels and optional validity mask to
+    scoring and to this function. Use the selected component's mask in training.
+    """
+    return _component_masks(coords, normals, area, part_id, dataset_config(dataset), mask)
+
+
+def score_case(pred, truth, coords, normals, area, part_id, a_ref, *,
+               dataset="star", units="coef", q=None, mask=None):
+    """Score one vehicle. Fields are [N,4]: pressure and body-force wall shear.
+
+    Normals must be inward unit vectors. ``part_id`` uses the dataset's supplied
+    label dictionary. Use units="coef" for Cp and body-force Cf, or "Pa"
+    for gauge pressure and body-force wall shear in pascals.
+    Returns per-vehicle metrics; undefined relative errors remain NaN in Python.
+    """
+    cfg = dataset_config(dataset)
+    q = float(cfg["reference"]["q"] if q is None else q)
+    _component_masks(coords, normals, area, part_id, cfg, mask)
+    rec = _core.evaluate_case(pred, truth, coords, normals, area, part_id, a_ref,
                               mask=mask, cfg=cfg, units=units, q=q, source="part")
     # Explicit names used by the paper; the signed regional terms come from
     # the same traction integration as the global force error.

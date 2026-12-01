@@ -15,11 +15,13 @@ cfd-regional train-demo
 
 CPU 示例在合成数据上从同一份权重出发，比较普通续训、全表面压力加权和车轮指导。
 
-让三组从同一份随机初始化权重开始训练：
+安装支持 CUDA 的 PyTorch 后，可以用下面的命令让三组从同一份随机权重开始在显卡上训练。
 
 ```bash
-cfd-regional train-demo --from-scratch
+cfd-regional train-demo --from-scratch --device cuda
 ```
+
+`--device cuda:0` 选择第一张可见显卡。省略 `--device` 时使用 CPU，省略 `--from-scratch` 时从共同预训练的权重续训。
 
 ## 接入自己的模型
 
@@ -41,7 +43,7 @@ loss = base_loss + weight * regional_pressure_loss(
 
 | 命令 | 用途 | Python 脚本 |
 | --- | --- | --- |
-| `cfd-regional train-demo` | 运行 CPU 训练对比 | [train_with_guidance.py](examples/training/train_with_guidance.py) |
+| `cfd-regional train-demo` | 在 CPU 或 CUDA 上运行训练对比 | [train_with_guidance.py](examples/training/train_with_guidance.py) |
 | `cfd-regional score-demo` | 用四单元例子检查评分 | [synthetic_demo.py](examples/evaluation/synthetic_demo.py) |
 | `cfd-regional prepare-star` | 将 DrivAerStar 的 VTK 表面和采样预测转成对齐的 NPZ | [drivaerstar_vehicle.py](examples/evaluation/drivaerstar_vehicle.py) |
 | `cfd-regional score` | 评估对齐后的 DrivAerStar 或 DrivAerML 预测 | `python -m cfd_regional.cli score` |

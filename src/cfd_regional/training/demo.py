@@ -1,4 +1,4 @@
-"""Compare three training objectives on synthetic surface fields using a CPU."""
+"""Compare three training objectives on synthetic surface fields."""
 
 from copy import deepcopy
 import json
@@ -60,9 +60,9 @@ def fit(model, features, target, area, steps, *, region=None, weight=0.0):
 
 def evaluate(model, features, target, coords, normals, area, part_id):
     with torch.no_grad():
-        predictions = model(features).numpy()
+        predictions = model(features).cpu().numpy()
     scores = [score_case(pred, truth, coords, normals, area, part_id, a_ref=2.0)
-              for pred, truth in zip(predictions, target.numpy())]
+              for pred, truth in zip(predictions, target.cpu().numpy())]
     return {
         "surface_pressure_rmse": fmean(row["glob.rmse_cp"] for row in scores),
         "wheel_pressure_rmse": fmean(row["roi.wheel.rmse_cp"] for row in scores),
@@ -70,19 +70,38 @@ def evaluate(model, features, target, coords, normals, area, part_id):
     }
 
 
-def run(steps, weight, output, *, from_scratch=False):
+def _training_device(name):
+    try:
+        device = torch.device(name)
+    except (RuntimeError, ValueError) as error:
+        raise ValueError("Use --device cpu, cuda, or cuda:<index>.") from error
+    if device.type == "cuda":
+        if not torch.cuda.is_available():
+            raise ValueError("CUDA is unavailable. Check your NVIDIA driver and CUDA-enabled PyTorch.")
+        if device.index is not None and device.index >= torch.cuda.device_count():
+            raise ValueError(f"{device} is outside the visible CUDA devices.")
+    elif device.type != "cpu":
+        raise ValueError("Use --device cpu, cuda, or cuda:<index>.")
+    return device
+
+
+def run(steps, weight, output, *, from_scratch=False, device="cpu"):
     if steps < 1 or not np.isfinite(weight) or weight < 0:
         raise ValueError("Use positive steps and a finite, nonnegative weight.")
+    device = _training_device(device)
     torch.set_num_threads(1)
     torch.manual_seed(11)
     generator = torch.Generator().manual_seed(11)
     coords, normals, part_id, cell_area, wheel = make_surface()
     train_x, train_y = make_cases(32, wheel, generator)
     test_x, test_y = make_cases(16, wheel, generator)
-    area = torch.from_numpy(cell_area).expand(train_y.shape[:2])
-    wheel_region = wheel.expand_as(area)
+    train_x, train_y = train_x.to(device), train_y.to(device)
+    test_x, test_y = test_x.to(device), test_y.to(device)
+    area = torch.from_numpy(cell_area).to(device).expand(train_y.shape[:2])
+    wheel_region = wheel.to(device).expand_as(area)
 
-    initial = nn.Linear(2, 4)
+    initial = nn.Linear(2, 4).to(device)
+    actual_device = str(initial.weight.device)
     initialization = "random"
     if not from_scratch:
         fit(initial, train_x, train_y, area, steps=260)
@@ -93,7 +112,7 @@ def run(steps, weight, output, *, from_scratch=False):
         ("Wheel guidance", wheel_region),
     )
     results = {}
-    print(f"Synthetic training demo on held-out cases ({initialization.replace('_', ' ')})")
+    print(f"Synthetic training demo on {actual_device} ({initialization.replace('_', ' ')})")
     print(f"{'Training arm':<25} {'Surface Cp RMSE':>16} {'Wheel Cp RMSE':>16} {'Wheel force MAE (N)':>21}")
     for name, region in arms:
         model = deepcopy(initial)
@@ -104,6 +123,6 @@ def run(steps, weight, output, *, from_scratch=False):
               f"{values['wheel_pressure_rmse']:16.5f} {values['wheel_force_mae_n']:21.3f}")
     if output is not None:
         output.parent.mkdir(parents=True, exist_ok=True)
-        payload = {"dataset": "synthetic", "initialization": initialization,
+        payload = {"dataset": "synthetic", "device": actual_device, "initialization": initialization,
                    "steps": steps, "weight": weight, "metrics": results}
         output.write_text(json.dumps(payload, indent=2) + "\n")

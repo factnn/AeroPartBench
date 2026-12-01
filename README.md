@@ -17,11 +17,15 @@ cfd-regional train-demo
 The CPU demo compares ordinary continuation, whole-surface pressure weighting
 and wheel guidance from the same starting weights on synthetic data.
 
-Train the three arms from the same random initialization:
+With CUDA-enabled PyTorch, this command trains all three arms on a GPU from the
+same random initialization.
 
 ```bash
-cfd-regional train-demo --from-scratch
+cfd-regional train-demo --from-scratch --device cuda
 ```
+
+Use `--device cuda:0` to select the first visible GPU. Omit `--device` to run on
+CPU and omit `--from-scratch` to use shared pretraining.
 
 ## Use with your own model
 
@@ -46,7 +50,7 @@ and matched controls.
 
 | Command | Use | Python script |
 | --- | --- | --- |
-| `cfd-regional train-demo` | Run the CPU training comparison | [train_with_guidance.py](examples/training/train_with_guidance.py) |
+| `cfd-regional train-demo` | Run the training comparison on CPU or CUDA | [train_with_guidance.py](examples/training/train_with_guidance.py) |
 | `cfd-regional score-demo` | Check the scores on a four-cell example | [synthetic_demo.py](examples/evaluation/synthetic_demo.py) |
 | `cfd-regional prepare-star` | Convert a DrivAerStar VTK surface and sampled predictions to an aligned NPZ | [drivaerstar_vehicle.py](examples/evaluation/drivaerstar_vehicle.py) |
 | `cfd-regional score` | Score an aligned prediction NPZ for DrivAerStar or DrivAerML | `python -m cfd_regional.cli score` |

@@ -1,4 +1,4 @@
-"""Run the CPU training example with the same options as cfd-regional train-demo."""
+"""Run the training example with the same options as cfd-regional train-demo."""
 
 import sys
 

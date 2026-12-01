@@ -1,4 +1,4 @@
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 import importlib.util
 import io
 import math
@@ -14,6 +14,16 @@ else:
 
 @unittest.skipUnless(torch is not None, "Install the optional training dependencies.")
 class TrainingTests(unittest.TestCase):
+    def test_cuda_request_fails_clearly_when_unavailable(self):
+        from cfd_regional.cli import main
+
+        error_output = io.StringIO()
+        with patch.object(torch.cuda, "is_available", return_value=False), redirect_stderr(error_output):
+            with self.assertRaises(SystemExit) as error:
+                main(["train-demo", "--from-scratch", "--device", "cuda"])
+        self.assertEqual(error.exception.code, 2)
+        self.assertIn("CUDA is unavailable", error_output.getvalue())
+
     def test_scratch_demo_uses_one_shared_initialization(self):
         from cfd_regional.cli import main
         from cfd_regional.training import demo

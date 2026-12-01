@@ -44,8 +44,9 @@ same transfer rule for every run.
 
 Use the same starting weights, data order, optimizer setup and update budget
 across the three arms. For training from scratch, apply the objective from the
-first update of a randomly initialized model. The CPU example copies the same
-random weights to all three arms when run with `--from-scratch`.
+first update of a randomly initialized model. The demo copies the same random
+weights to all three arms when run with `--from-scratch`. With `--device cuda`,
+training uses CUDA and sends the final predictions to the NumPy scorer on CPU.
 
 | Arm | Objective |
 | --- | --- |
@@ -59,7 +60,7 @@ global controls. Choose the weights for the two additional-term arms using
 validation target-region pressure RMSE. If the application requires a maximum
 whole-surface pressure error, apply that same validation ceiling to both sweeps.
 The useful weight range depends on the original loss and the application. The
-CPU demonstration uses a fixed shared weight to show the interface.
+demonstration uses a fixed shared weight to show the interface.
 
 On the held-out test vehicles, report pressure RMSE of the chosen component and
 of the whole surface. Evaluate the component's force error with `score_case`.

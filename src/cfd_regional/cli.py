@@ -56,7 +56,7 @@ def _train_demo(args):
         raise ValueError("Install training support with python -m pip install -r requirements.txt.")
     from .training.demo import run
 
-    run(args.steps, args.weight, args.output, from_scratch=args.from_scratch)
+    run(args.steps, args.weight, args.output, from_scratch=args.from_scratch, device=args.device)
 
 
 def _prepare_star(args):
@@ -85,6 +85,7 @@ def main(argv=None):
     training.add_argument("--steps", type=int, default=160, help="Updates per arm (default: 160)")
     training.add_argument("--weight", type=float, default=0.25, help="Pressure term weight (default: 0.25)")
     training.add_argument("--from-scratch", action="store_true", help="Start all arms from the same random weights")
+    training.add_argument("--device", default="cpu", help="Training device: cpu, cuda, or cuda:<index> (default: cpu)")
     training.add_argument("--output", type=Path, help="Optional metrics JSON")
     training.set_defaults(run=_train_demo)
 

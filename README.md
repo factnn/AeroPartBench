@@ -1,5 +1,7 @@
 # Regional CFD Benchmark
 
+![Regional CFD Benchmark cover featuring vehicle pressure errors and institutional logos](assets/regional-cfd-banner.png)
+
 [简体中文](README_CN.md) · [Quick start](#quick-start)
 
 Add a region-specific pressure loss to a PyTorch aerodynamic model and measure

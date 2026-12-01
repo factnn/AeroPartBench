@@ -17,6 +17,12 @@ cfd-regional train-demo
 The CPU demo compares ordinary continuation, whole-surface pressure weighting
 and wheel guidance from the same starting weights on synthetic data.
 
+Train the three arms from the same random initialization:
+
+```bash
+cfd-regional train-demo --from-scratch
+```
+
 ## Use with your own model
 
 Add the regional term to your existing field loss. Here the first channel is
@@ -31,6 +37,8 @@ loss = base_loss + weight * regional_pressure_loss(
 ```
 
 Build `wheel_mask` from the cell labels and geometry with `component_masks`.
+For training from scratch, initialize your model as usual and use this loss from
+the first optimizer update.
 See the [training guide](docs/training.md) for the input shapes, weight selection
 and matched controls.
 

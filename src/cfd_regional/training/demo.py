@@ -1,4 +1,4 @@
-"""Compare three continuation objectives on synthetic surface fields using a CPU."""
+"""Compare three training objectives on synthetic surface fields using a CPU."""
 
 from copy import deepcopy
 import json
@@ -70,7 +70,7 @@ def evaluate(model, features, target, coords, normals, area, part_id):
     }
 
 
-def run(steps, weight, output):
+def run(steps, weight, output, *, from_scratch=False):
     if steps < 1 or not np.isfinite(weight) or weight < 0:
         raise ValueError("Use positive steps and a finite, nonnegative weight.")
     torch.set_num_threads(1)
@@ -83,14 +83,17 @@ def run(steps, weight, output):
     wheel_region = wheel.expand_as(area)
 
     initial = nn.Linear(2, 4)
-    fit(initial, train_x, train_y, area, steps=260)
+    initialization = "random"
+    if not from_scratch:
+        fit(initial, train_x, train_y, area, steps=260)
+        initialization = "shared_pretraining"
     arms = (
         ("Ordinary", None),
         ("Whole-surface pressure", torch.ones_like(wheel_region)),
         ("Wheel guidance", wheel_region),
     )
     results = {}
-    print("Synthetic training demo on held-out cases")
+    print(f"Synthetic training demo on held-out cases ({initialization.replace('_', ' ')})")
     print(f"{'Training arm':<25} {'Surface Cp RMSE':>16} {'Wheel Cp RMSE':>16} {'Wheel force MAE (N)':>21}")
     for name, region in arms:
         model = deepcopy(initial)
@@ -101,5 +104,6 @@ def run(steps, weight, output):
               f"{values['wheel_pressure_rmse']:16.5f} {values['wheel_force_mae_n']:21.3f}")
     if output is not None:
         output.parent.mkdir(parents=True, exist_ok=True)
-        payload = {"dataset": "synthetic", "steps": steps, "weight": weight, "metrics": results}
+        payload = {"dataset": "synthetic", "initialization": initialization,
+                   "steps": steps, "weight": weight, "metrics": results}
         output.write_text(json.dumps(payload, indent=2) + "\n")

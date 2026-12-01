@@ -15,6 +15,12 @@ cfd-regional train-demo
 
 CPU 示例在合成数据上从同一份权重出发，比较普通续训、全表面压力加权和车轮指导。
 
+让三组从同一份随机初始化权重开始训练：
+
+```bash
+cfd-regional train-demo --from-scratch
+```
+
 ## 接入自己的模型
 
 在现有场预测损失上加一项。下面假设第一个通道是压力系数 `Cp`。
@@ -28,6 +34,7 @@ loss = base_loss + weight * regional_pressure_loss(
 ```
 
 用 `component_masks` 根据单元几何和部件标签得到 `wheel_mask`。
+从头训练时，正常初始化模型，从第一次参数更新起使用这个损失。
 输入维度、权重选择和匹配对照见[训练指南](docs/training.md)。
 
 ## 命令

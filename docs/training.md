@@ -1,8 +1,8 @@
 # Training with regional pressure guidance
 
-Use the [scorer](protocol.md) on training or validation vehicles to identify a
-component whose fields matter for the intended application. Fix the component
-before assessing the test set.
+Choose a component that matters for the intended application. You can use the
+[scorer](protocol.md) on a baseline's training or validation predictions to
+help make this choice. Fix the component before assessing the test set.
 
 ## Objective
 
@@ -42,12 +42,14 @@ same transfer rule for every run.
 
 ## Measure the gain with matched controls
 
-Use the same starting checkpoint, data order, optimizer setup and update budget
-for each continuation.
+Use the same starting weights, data order, optimizer setup and update budget
+across the three arms. For training from scratch, apply the objective from the
+first update of a randomly initialized model. The CPU example copies the same
+random weights to all three arms when run with `--from-scratch`.
 
 | Arm | Objective |
 | --- | --- |
-| Ordinary continuation | Original global field loss |
+| Ordinary training | Original global field loss |
 | Whole-surface pressure control | Original loss plus the same form of pressure term over all valid cells |
 | Regional guidance | Original loss plus the pressure term on the selected component |
 

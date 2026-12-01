@@ -1,6 +1,9 @@
+from contextlib import redirect_stdout
 import importlib.util
+import io
 import math
 import unittest
+from unittest.mock import patch
 
 if importlib.util.find_spec("torch"):
     import torch
@@ -11,6 +14,23 @@ else:
 
 @unittest.skipUnless(torch is not None, "Install the optional training dependencies.")
 class TrainingTests(unittest.TestCase):
+    def test_scratch_demo_uses_one_shared_initialization(self):
+        from cfd_regional.cli import main
+        from cfd_regional.training import demo
+
+        starts = []
+
+        def record_start(model, *args, **kwargs):
+            starts.append(tuple(p.detach().clone() for p in model.parameters()))
+
+        self.addCleanup(torch.set_num_threads, torch.get_num_threads())
+        with torch.random.fork_rng(devices=[]), redirect_stdout(io.StringIO()):
+            with patch.object(demo, "fit", side_effect=record_start):
+                main(["train-demo", "--from-scratch", "--steps", "1"])
+        self.assertEqual(len(starts), 3)
+        for start in starts[1:]:
+            torch.testing.assert_close(start, starts[0], rtol=0, atol=0)
+
     def test_paper_formula(self):
         pred = torch.tensor([2., 4., -3.], dtype=torch.float64)
         reference = torch.tensor([1., 2., 3.], dtype=torch.float64)

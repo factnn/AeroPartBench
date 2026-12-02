@@ -3,7 +3,7 @@ requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cfd-regional-benchmark"
+name = "aeropartbench"
 version = "0.5.0"
 description = "Regional training and field and force evaluation for neural aerodynamics"
 readme = "README.md"
@@ -17,10 +17,11 @@ drivaerstar = ["scipy>=1.10", "pyvista>=0.44"]
 training = ["torch>=2.0"]
 
 [project.scripts]
-cfd-regional = "cfd_regional.cli:main"
+aeropartbench = "aeropartbench.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["aeropartbench", "aeropartbench.*"]
 
 [tool.setuptools.package-data]
-cfd_regional = ["configs/*.yaml"]
+aeropartbench = ["configs/*.yaml"]

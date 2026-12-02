@@ -1,8 +1,8 @@
-"""Run the four-cell example with the same options as cfd-regional score-demo."""
+"""Run the four-cell example with the same options as aeropartbench score-demo."""
 
 import sys
 
-from cfd_regional.cli import main
+from aeropartbench.cli import main
 
 
 if __name__ == "__main__":

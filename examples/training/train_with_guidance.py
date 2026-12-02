@@ -1,8 +1,8 @@
-"""Run the training example with the same options as cfd-regional train-demo."""
+"""Run the training example with the same options as aeropartbench train-demo."""
 
 import sys
 
-from cfd_regional.cli import main
+from aeropartbench.cli import main
 
 
 if __name__ == "__main__":

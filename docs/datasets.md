@@ -29,9 +29,9 @@ the same CPU CLI used for the synthetic example.
 
 ```bash
 python -m pip install '.[drivaerstar]'
-cfd-regional prepare-star \
+aeropartbench prepare-star \
     --mesh vehicle.vtk --samples predictions.npz --output outputs/vehicle.npz
-cfd-regional score outputs/vehicle.npz --dataset star --units Pa --output outputs/vehicle.json
+aeropartbench score outputs/vehicle.npz --dataset star --units Pa --output outputs/vehicle.json
 ```
 
 For DrivAerML, use its native boundary fields and aligned part IDs to build the

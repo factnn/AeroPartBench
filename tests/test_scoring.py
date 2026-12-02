@@ -3,8 +3,8 @@ import unittest
 
 import numpy as np
 
-from cfd_regional import aggregate, score_case
-from cfd_regional.api import dataset_config
+from aeropartbench import aggregate, score_case
+from aeropartbench.api import dataset_config
 
 
 class ScoringTests(unittest.TestCase):

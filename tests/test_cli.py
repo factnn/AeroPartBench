@@ -5,8 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from cfd_regional import score_npz
-from cfd_regional.cli import main
+from aeropartbench import score_npz
+from aeropartbench.cli import main
 
 
 class CLITests(unittest.TestCase):

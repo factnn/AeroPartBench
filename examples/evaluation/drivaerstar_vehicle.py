@@ -1,8 +1,8 @@
-"""Prepare a DrivAerStar vehicle with the same options as cfd-regional prepare-star."""
+"""Prepare a DrivAerStar vehicle with the same options as aeropartbench prepare-star."""
 
 import sys
 
-from cfd_regional.cli import main
+from aeropartbench.cli import main
 
 
 if __name__ == "__main__":

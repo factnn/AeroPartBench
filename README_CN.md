@@ -40,11 +40,11 @@ Aerodynamics* 第 4.4 节及图 2、图 6。
 
 ## 快速开始
 
-在仓库根目录运行，使用 Python 3.10 或以上版本。
+在仓库根目录用 Python 3.10 或更高版本安装带训练功能的 `aeropartbench` 包，然后运行示例。
 
 ```bash
 python -m pip install -r requirements.txt
-cfd-regional train-demo
+aeropartbench train-demo
 ```
 
 CPU 示例在合成数据上从同一份权重出发，比较普通续训、全表面压力加权和车轮指导。
@@ -52,7 +52,7 @@ CPU 示例在合成数据上从同一份权重出发，比较普通续训、全�
 安装支持 CUDA 的 PyTorch 后，可以用下面的命令让三组从同一份随机权重开始在显卡上训练。
 
 ```bash
-cfd-regional train-demo --from-scratch --device cuda
+aeropartbench train-demo --from-scratch --device cuda
 ```
 
 `--device cuda:0` 选择第一张可见显卡。省略 `--device` 时使用 CPU，省略 `--from-scratch` 时从共同预训练的权重续训。
@@ -62,7 +62,7 @@ cfd-regional train-demo --from-scratch --device cuda
 在现有场预测损失上加一项。下面假设第一个通道是压力系数 `Cp`。
 
 ```python
-from cfd_regional.training import regional_pressure_loss
+from aeropartbench.training import regional_pressure_loss
 
 loss = base_loss + weight * regional_pressure_loss(
     pred[..., 0], target[..., 0], cell_area, wheel_mask, valid_mask=valid_cells,
@@ -77,22 +77,22 @@ loss = base_loss + weight * regional_pressure_loss(
 
 | 命令 | 用途 | Python 脚本 |
 | --- | --- | --- |
-| `cfd-regional train-demo` | 在 CPU 或 CUDA 上运行训练对比 | [train_with_guidance.py](examples/training/train_with_guidance.py) |
-| `cfd-regional score-demo` | 用四单元例子检查评分 | [synthetic_demo.py](examples/evaluation/synthetic_demo.py) |
-| `cfd-regional prepare-star` | 将 DrivAerStar 的 VTK 表面和采样预测转成对齐的 NPZ | [drivaerstar_vehicle.py](examples/evaluation/drivaerstar_vehicle.py) |
-| `cfd-regional score` | 评估对齐后的 DrivAerStar 或 DrivAerML 预测 | `python -m cfd_regional.cli score` |
+| `aeropartbench train-demo` | 在 CPU 或 CUDA 上运行训练对比 | [train_with_guidance.py](examples/training/train_with_guidance.py) |
+| `aeropartbench score-demo` | 用四单元例子检查评分 | [synthetic_demo.py](examples/evaluation/synthetic_demo.py) |
+| `aeropartbench prepare-star` | 将 DrivAerStar 的 VTK 表面和采样预测转成对齐的 NPZ | [drivaerstar_vehicle.py](examples/evaluation/drivaerstar_vehicle.py) |
+| `aeropartbench score` | 评估对齐后的 DrivAerStar 或 DrivAerML 预测 | `python -m aeropartbench.cli score` |
 
-用 `cfd-regional <命令> --help` 查看参数。用 `python` 直接运行示例脚本时，参数相同。
+用 `aeropartbench <命令> --help` 查看参数。用 `python` 直接运行示例脚本时，参数相同。
 
 ## 评估预测
 
 ```bash
-cfd-regional score-demo --output example.npz
-cfd-regional score example.npz --dataset star --units coef --output scores.json
+aeropartbench score-demo --output example.npz
+aeropartbench score example.npz --dataset star --units coef --output scores.json
 ```
 
 ```python
-from cfd_regional import score_npz
+from aeropartbench import score_npz
 
 scores = score_npz("example.npz", dataset="star", units="coef")
 ```
@@ -104,8 +104,8 @@ scores = score_npz("example.npz", dataset="star", units="coef")
 
 ```bash
 python -m pip install '.[drivaerstar]'
-cfd-regional prepare-star --mesh vehicle.vtk --samples predictions.npz --output vehicle.npz
-cfd-regional score vehicle.npz --dataset star --units Pa --output vehicle_scores.json
+aeropartbench prepare-star --mesh vehicle.vtk --samples predictions.npz --output vehicle.npz
+aeropartbench score vehicle.npz --dataset star --units Pa --output vehicle_scores.json
 ```
 
 [数据指南](docs/datasets.md)列出了所需的 VTK 字段和预测数组。
@@ -114,9 +114,9 @@ cfd-regional score vehicle.npz --dataset star --units Pa --output vehicle_scores
 
 | 路径 | 内容 |
 | --- | --- |
-| [`src/cfd_regional/`](src/cfd_regional/) | 评分、部件掩码和命令行 |
-| [`src/cfd_regional/training/`](src/cfd_regional/training/) | PyTorch 损失和训练示例 |
-| [`src/cfd_regional/preprocessing/`](src/cfd_regional/preprocessing/) | 数据集适配 |
+| [`src/aeropartbench/`](src/aeropartbench/) | 评分、部件掩码和命令行 |
+| [`src/aeropartbench/training/`](src/aeropartbench/training/) | PyTorch 损失和训练示例 |
+| [`src/aeropartbench/preprocessing/`](src/aeropartbench/preprocessing/) | 数据集适配 |
 | [`examples/`](examples/) | 示例脚本入口 |
 | [`docs/`](docs/) | 使用说明 |
 | [`splits/`](splits/) | 基准车辆划分 |

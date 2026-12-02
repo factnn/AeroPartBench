@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from cfd_regional.statistics import contrast, paired_group_bootstrap
+from aeropartbench.statistics import contrast, paired_group_bootstrap
 
 
 class StatisticsTests(unittest.TestCase):

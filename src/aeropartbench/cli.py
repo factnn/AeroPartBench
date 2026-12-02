@@ -104,7 +104,7 @@ def main(argv=None):
         parser.print_help()
         return
     if tokens[0] not in commands.choices and tokens[0] not in ("-h", "--help"):
-        # Keep the original cfd-regional FILE invocation working.
+        # Accept the input path as shorthand for the score subcommand.
         tokens.insert(0, "score")
     args = parser.parse_args(tokens)
     try:

@@ -28,8 +28,8 @@ For coefficient inputs, use `CpMeanTrim` for pressure and
 `-wallShearStressMeanTrim / q` for the reference `Cf`.
 
 The label dictionaries and region definitions are in the packaged
-[DrivAerStar](../src/cfd_regional/configs/star.yaml) and
-[DrivAerML](../src/cfd_regional/configs/ml.yaml) configurations.
+[DrivAerStar](../src/aeropartbench/configs/star.yaml) and
+[DrivAerML](../src/aeropartbench/configs/ml.yaml) configurations.
 
 ## Cell validity
 

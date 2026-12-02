@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from cfd_regional import component_masks, score_case
+from aeropartbench import component_masks, score_case
 from .losses import regional_pressure_loss
 
 

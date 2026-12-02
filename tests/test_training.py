@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 if importlib.util.find_spec("torch"):
     import torch
-    from cfd_regional.training import regional_pressure_loss
+    from aeropartbench.training import regional_pressure_loss
 else:
     torch = None
 
@@ -15,7 +15,7 @@ else:
 @unittest.skipUnless(torch is not None, "Install the optional training dependencies.")
 class TrainingTests(unittest.TestCase):
     def test_cuda_request_fails_clearly_when_unavailable(self):
-        from cfd_regional.cli import main
+        from aeropartbench.cli import main
 
         error_output = io.StringIO()
         with patch.object(torch.cuda, "is_available", return_value=False), redirect_stderr(error_output):
@@ -25,8 +25,8 @@ class TrainingTests(unittest.TestCase):
         self.assertIn("CUDA is unavailable", error_output.getvalue())
 
     def test_scratch_demo_uses_one_shared_initialization(self):
-        from cfd_regional.cli import main
-        from cfd_regional.training import demo
+        from aeropartbench.cli import main
+        from aeropartbench.training import demo
 
         starts = []
 

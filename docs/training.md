@@ -29,7 +29,7 @@ and padding as the fields.
 
 ```python
 import torch
-from cfd_regional import component_masks
+from aeropartbench import component_masks
 
 masks = component_masks(coords, normals, area, part_id, dataset="star", mask=valid)
 wheel_mask = torch.as_tensor(masks["wheel"], device=pred.device)

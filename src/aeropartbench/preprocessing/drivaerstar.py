@@ -5,7 +5,7 @@ import pyvista as pv
 from scipy.spatial import cKDTree
 from vtk.util.numpy_support import vtk_to_numpy
 
-from cfd_regional.api import dataset_config
+from aeropartbench.api import dataset_config
 
 
 FIELDS = ("Pressure", "WallShearStressi", "WallShearStressj", "WallShearStressk")

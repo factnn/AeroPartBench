@@ -1,6 +1,6 @@
-# 汽车气动区域评估与训练
+# AeroPartBench
 
-![汽车气动区域评估与训练项目封面，包含车辆压力误差图和机构标志](assets/regional-cfd-banner.png)
+![AeroPartBench 汽车气动区域评估与训练项目封面，包含车辆压力误差图和机构标志](assets/aeropartbench-banner.png)
 
 [English](README.md) · [快速开始](#快速开始)
 
@@ -35,7 +35,7 @@
 
 </details>
 
-以上结果和图来自论文 *Error Dilution and Cancellation in the Evaluation of Neural
+以上结果和图来自论文 *AeroPartBench: Error Dilution and Cancellation in the Evaluation of Neural
 Aerodynamics* 第 4.4 节及图 2、图 6。
 
 ## 快速开始

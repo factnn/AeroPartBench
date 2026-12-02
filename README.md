@@ -1,6 +1,6 @@
-# Regional CFD Benchmark
+# AeroPartBench
 
-![Regional CFD Benchmark cover featuring vehicle pressure errors and institutional logos](assets/regional-cfd-banner.png)
+![AeroPartBench cover featuring vehicle pressure errors and institutional logos](assets/aeropartbench-banner.png)
 
 [简体中文](README_CN.md) · [Quick start](#quick-start)
 
@@ -41,8 +41,8 @@ whole-surface pressure weighting. Positive values favor wheel guidance.*
 
 </details>
 
-The results and figures are from Section 4.4 and Figures 2 and 6 of *Error
-Dilution and Cancellation in the Evaluation of Neural Aerodynamics*.
+The results and figures are from Section 4.4 and Figures 2 and 6 of *AeroPartBench: Error Dilution and Cancellation
+in the Evaluation of Neural Aerodynamics*.
 
 ## Quick start
 

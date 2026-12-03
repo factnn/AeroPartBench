@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b34">
+  <title>AeroPartBench — Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics</title>
+  <meta name="description" content="Explore where neural aerodynamic predictions go wrong on a vehicle, how local errors cancel in drag, and what happens when training targets the wheels.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AeroPartBench">
+  <meta property="og:description" content="Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics">
+  <meta property="og:url" content="https://factnn.github.io/AeroPartBench/">
+  <meta property="og:image" content="https://factnn.github.io/AeroPartBench/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AeroPartBench project title and the pressure-error field on a DrivAerStar vehicle">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="AeroPartBench: Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics">
+  <meta name="citation_author" content="Zang, Peiyu">
+  <meta name="citation_author" content="Xu, Chenheng">
+  <meta name="citation_author" content="Zhu, Yixin">
+  <meta name="citation_publication_date" content="2026/12/02">
+  <meta name="citation_arxiv_id" content="2612.04313">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.04313">
+  <link rel="canonical" href="https://factnn.github.io/AeroPartBench/">
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="preload" href="assets/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#main"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>AeroPartBench</a>
+      <nav aria-label="Project navigation">
+        <a href="#results">Results</a><a href="#video">Video</a><a href="#code">Code</a><a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="project-name">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <a class="publication" href="https://arxiv.org/abs/2612.04313"><span class="status-rule"></span>arXiv preprint <span aria-hidden="true">/</span> December 2026</a>
+          <h1 id="project-name">AeroPartBench</h1>
+          <p class="subtitle">Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics</p>
+          <p class="authors">
+            <a href="https://pku.ai/author/peiyu-zang/">Peiyu Zang</a><span>·</span>
+            <a href="https://pku.ai/author/chenheng-xu/">Chenheng Xu</a><span>·</span>
+            <a href="https://yzhu.io/">Yixin Zhu</a>
+          </p>
+          <details class="affiliations">
+            <summary>Author affiliations</summary>
+            <div>
+              <p>Peiyu Zang<sup>1,2,3</sup> · Chenheng Xu<sup>1,2,4,5</sup> · Yixin Zhu<sup>2,1,4,5,6,7</sup></p>
+              <ol>
+                <li>Institute for Artificial Intelligence, Peking University</li>
+                <li>School of Psychological and Cognitive Sciences, Peking University</li>
+                <li>School of Mathematical Sciences, Beijing Normal University</li>
+                <li>State Key Laboratory of General Artificial Intelligence, Peking University</li>
+                <li>Beijing Key Laboratory of Brain-Computer Interface and Mental Health Modulation</li>
+                <li>Embodied Intelligence Lab, PKU-Wuhan Institute for Artificial Intelligence</li>
+                <li>XSVision</li>
+              </ol>
+              <p>Correspondence: <a href="mailto:yixin.zhu@pku.edu.cn">Yixin Zhu</a></p>
+            </div>
+          </details>
+          <div class="primary-links">
+            <a class="btn btn-mint" href="https://arxiv.org/pdf/2612.04313"><span class="paper-icon" aria-hidden="true"></span>Read paper</a>
+            <a class="btn btn-line" href="https://github.com/factnn/AeroPartBench"><span class="code-icon" aria-hidden="true">&lt;/&gt;</span>GitHub</a>
+            <a class="btn btn-quiet" href="#video"><span class="play-icon" aria-hidden="true"></span>Watch video</a>
+          </div>
+        </div>
+        <figure class="viewer" aria-labelledby="viewer-title">
+          <figcaption class="viewer-top"><span id="viewer-title">Surface pressure error</span><span class="specimen">DrivAerStar · E/02637</span></figcaption>
+          <div class="field-window" id="field-window">
+            <div class="field-image-frame">
+              <img id="surface-image" src="assets/whole.webp" alt="Signed pressure error over the original CFD surface of estateback E/02637, with strong variation near the wheels, mirrors and front intake." width="1800" height="744" fetchpriority="high">
+              <div id="markers" class="markers" aria-label="Inspect a vehicle component">
+                <button type="button" class="pin pin-wheel" data-region="wheels" aria-label="Inspect wheels"><span>Wheels</span></button>
+                <button type="button" class="pin pin-mirror" data-region="mirrors" aria-label="Inspect mirrors"><span>Mirrors</span></button>
+                <button type="button" class="pin pin-intake" data-region="intake" aria-label="Inspect front intake"><span>Front intake</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="scale-row">
+            <span>Signed error Δ<i>C</i><sub>p</sub></span>
+            <span class="color-scale" aria-label="Blue is underprediction at minus 0.2, white is zero, and red is overprediction at plus 0.2"><i></i><span>−0.2</span><span>0</span><span>+0.2</span></span>
+          </div>
+          <div class="region-choices" role="group" aria-label="Surface region">
+            <button type="button" data-region="whole" aria-pressed="true">Whole car</button>
+            <button type="button" data-region="wheels" aria-pressed="false">Wheels</button>
+            <button type="button" data-region="mirrors" aria-pressed="false">Mirrors</button>
+            <button type="button" data-region="intake" aria-pressed="false">Front intake</button>
+          </div>
+          <p id="region-note" class="region-note" aria-live="polite">Adapted Transolver · whole-surface relative pressure error 0.1741.</p>
+          <noscript><p class="region-note"><a href="https://arxiv.org/html/2612.04313v1#S0.F1">View all regional close-ups in Figure 1.</a></p></noscript>
+        </figure>
+      </div>
+    </section>
+    <div class="findings">
+      <div class="wrap facts">
+        <div><strong>21–79<span>%</span></strong><p>Higher wheel-pressure RMSE than whole-surface RMSE on the median vehicle, across 18 evaluations.</p></div>
+        <div><strong>4.3–17.3<span>%</span></strong><p>Of the cellwise absolute drag error survives in net drag on DrivAerML, across nine predictors.</p></div>
+        <div><strong>1,400</strong><p>DrivAerStar test vehicles in the matched comparison of wheel and whole-surface pressure guidance.</p></div>
+      </div>
+      <details class="wrap abstract">
+        <summary>Read the abstract</summary>
+        <p>Neural aerodynamic predictors are ranked by whole-surface error. Surface averaging gives small components little weight (error dilution), and force integration cancels opposing local errors (error cancellation). A low global error can therefore conceal poor local predictions. We evaluate nine predictors on each of DrivAerStar and DrivAerML, scoring vehicle components on the original simulation surface and separating drag errors into net, regional, and cellwise levels.</p>
+        <p>Across these evaluations, wheel-pressure root-mean-square error (RMSE) on the median vehicle is 21% to 79% higher than over its whole surface. On DrivAerML, only 4.3% to 17.3% of the cellwise absolute drag error remains in the net drag error. We then use the diagnosed pressure error as a training target. For adapted Transolver and PointNet on 1400 DrivAerStar test vehicles, wheel guidance lowers wheel-pressure error by 2.58% to 2.86% and wheel-force error by 3.68% to 4.97% relative to a control that raises the pressure weight over the whole surface. Force is used only for evaluation in this comparison.</p>
+        <p>We also test wheel guidance on six released architectures and ask whether the predicted wheel-load difference between two similar designs is more accurate. On DrivAerML, the two adapted models reduce wheel-force error using weights selected on DrivAerStar. Regional scores show where errors concentrate, how they enter forces, and whether targeted training corrects them. <a href="https://arxiv.org/abs/2612.04313">arXiv record</a></p>
+      </details>
+    </div>
+    <section id="results" class="wrap spread results" aria-labelledby="drag-title">
+      <div class="section-intro">
+        <p class="eyebrow">Error cancellation</p>
+        <h2 id="drag-title">Where does the drag error go?</h2>
+        <p>Pressure and wall shear on each surface cell contribute to drag. Adding signed errors lets an overprediction on one part offset an underprediction on another.</p>
+        <p>Compare the same prediction at three scales. Taking the absolute value before summing preserves more of the local error.</p>
+        <a class="text-link" href="https://arxiv.org/html/2612.04313v1#S3.T1">See Table 1 in the paper</a>
+      </div>
+      <div class="drag-panel" aria-label="Interactive drag-error comparison">
+        <div class="panel-title"><h3>Drag-error decomposition</h3><span class="unit">Drag counts</span></div>
+        <div class="controls">
+          <label>Dataset<select id="dataset"><option value="ml">DrivAerML</option><option value="star">DrivAerStar</option></select></label>
+          <label>Predictor<select id="predictor">
+            <optgroup label="Released architectures">
+              <option value="tr">Transolver</option><option value="geo">GeoTransolver</option><option value="xmgn">X-MeshGraphNet</option><option value="fig">FIGConvNet</option><option value="domino">DoMINO (surface)</option><option value="ab">AB-UPT (tutorial)</option>
+            </optgroup>
+            <optgroup label="Adapted predictors">
+              <option value="tra">Transolver (adapted)</option><option value="pn">PointNet (adapted)</option><option value="gnot">Compact GNOT</option>
+            </optgroup>
+          </select></label>
+        </div>
+        <dl class="bars">
+          <div><dt>Cellwise <i>W</i></dt><dd><span class="bar-track"><i id="bar-w" style="width:100%"></i></span><span id="value-w">48.46</span></dd></div>
+          <div><dt>Regional <i>B</i></dt><dd><span class="bar-track"><i id="bar-b" style="width:11.78%"></i></span><span id="value-b">5.71</span></dd></div>
+          <div><dt>Net <i>G</i></dt><dd><span class="bar-track"><i id="bar-g" style="width:6.34%"></i></span><span id="value-g">3.07</span></dd></div>
+        </dl>
+        <p class="chart-note" id="drag-summary" aria-live="polite"><strong>6.3%</strong> of the cellwise error remains in net drag. Means over 48 evaluation vehicles.</p>
+        <details class="metric-key">
+          <summary>How are the three scales calculated?</summary>
+          <p><b>Cellwise W</b> sums the magnitude of every cell’s signed drag error. <b>Regional B</b> first sums signed errors inside each component, then adds the component magnitudes. <b>Net G</b> takes the magnitude after summing across the entire car.</p>
+        </details>
+      </div>
+    </section>
+    <section class="training">
+      <div class="wrap spread training-layout">
+        <figure class="guidance-figure">
+          <img src="assets/wheel-guidance.webp" width="860" height="634" loading="lazy" alt="Wheel close-ups for Transolver and PointNet comparing ordinary continuation and wheel guidance. The difference column shows where absolute pressure error fell in blue or rose in red.">
+          <figcaption>DrivAerStar E/00395 after ten matched epochs. The top row shows Transolver and the bottom row shows PointNet. In the last column, blue marks a reduction in absolute pressure error. <a href="https://arxiv.org/html/2612.04313v1#S0.F2">Figure 2d</a></figcaption>
+        </figure>
+        <div class="section-intro">
+          <p class="eyebrow">Regional pressure guidance</p>
+          <h2>Can better wheel pressure improve wheel force?</h2>
+          <p>The training loss places extra weight on wheel pressure. Force is evaluated afterward. Both adapted models improve on a control that increases pressure weight across the whole car.</p>
+          <table class="training-table">
+            <caption>Wheel-error reduction vs. whole-surface pressure weighting</caption>
+            <thead><tr><th scope="col">Adapted model</th><th scope="col">Pressure RMSE</th><th scope="col">Force MAE</th></tr></thead>
+            <tbody><tr><th scope="row">Transolver</th><td>2.86%</td><td>4.97%</td></tr><tr><th scope="row">PointNet</th><td>2.58%</td><td>3.68%</td></tr></tbody>
+          </table>
+          <a class="text-link" href="https://arxiv.org/html/2612.04313v1#S4.SS4">Read the controls and analysis</a>
+        </div>
+      </div>
+    </section>
+    <section id="video" class="film">
+      <div class="wrap film-layout">
+        <div class="film-title"><div><p class="eyebrow">Project video</p><h2>AeroPartBench in two minutes</h2></div>
+          <p>02:12 <span>·</span> English captions</p></div>
+        <video controls playsinline preload="none" width="1920" height="1080" poster="assets/film-poster.webp" aria-label="AeroPartBench narrated project video">
+          <source src="assets/overview.mp4" type="video/mp4">
+          <track src="assets/overview.en.vtt" kind="captions" srclang="en" label="English">
+          <a href="assets/overview.mp4">Download the project video</a>.
+        </video>
+        <div class="film-links"><a href="assets/overview-4k.mp4">Open original in 4K</a><a href="assets/overview.en.vtt" download>Download captions</a></div>
+      </div>
+    </section>
+    <section id="code" class="wrap spread code-section">
+      <div class="section-intro">
+        <p class="eyebrow">Reproducibility</p>
+        <h2>Run it on your own model.</h2>
+        <p>The Python package scores predictions on the original simulation surface and includes a PyTorch regional pressure loss. Start with the small CPU demo, which uses synthetic inputs.</p>
+        <div class="resource-links">
+          <a class="text-link" href="https://github.com/factnn/AeroPartBench">GitHub repository</a>
+          <a class="text-link" href="https://github.com/factnn/AeroPartBench/blob/main/docs/datasets.md">Dataset guide</a>
+        </div>
+      </div>
+      <div class="code-sample">
+        <div class="code-head"><h3>Quick start</h3><span>Python 3.10+</span></div>
+        <pre><code>git clone https://github.com/factnn/AeroPartBench.git
+cd AeroPartBench
+python -m pip install -r requirements.txt
+aeropartbench train-demo</code></pre>
+        <a href="https://github.com/factnn/AeroPartBench/blob/main/docs/training.md">Training guide</a>
+      </div>
+    </section>
+    <section id="citation" class="cite-section">
+      <div class="wrap spread cite-layout">
+        <div class="section-intro"><p class="eyebrow">Citation</p><h2>Cite this work</h2><a class="text-link" href="https://arxiv.org/abs/2612.04313">arXiv:2612.04313</a></div>
+        <div class="bib-panel">
+          <div class="bib-toolbar"><span>BibTeX</span><div><a href="aeropartbench.bib" download>Download .bib</a><button id="copy-citation" type="button">Copy</button></div></div>
+          <pre tabindex="0"><code id="bibtex">@misc{zang2026aeropartbencherrordilutioncancellation,
+  title = {AeroPartBench: Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics},
+  author = {Peiyu Zang and Chenheng Xu and Yixin Zhu},
+  year = {2026},
+  eprint = {2612.04313},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2612.04313}
+}</code></pre>
+          <p id="copy-status" class="sr-only" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#main"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>AeroPartBench</a><a href="https://arxiv.org/abs/2612.04313">Paper</a><a href="https://github.com/factnn/AeroPartBench">GitHub</a></div></footer>
+</body>
+</html>

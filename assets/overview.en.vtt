@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:06.500 --> 00:00:11.218
+When engineers compare wheel designs,
+they care about the drag on the wheels themselves.
+
+2
+00:00:12.000 --> 00:00:16.117
+If a model gets the whole car's drag right,
+can they trust its wheel loads?
+
+3
+00:00:17.125 --> 00:00:23.567
+Small parts carry little weight in a surface average.
+In total drag, errors of opposite signs can cancel.
+
+4
+00:00:24.000 --> 00:00:28.492
+We score predictions on the simulation mesh.
+Each cell belongs to one part.
+
+5
+00:00:29.375 --> 00:00:36.133
+We measure pressure error over each part's own area. Here,
+wheel error is one and a half times the whole-car value.
+
+6
+00:00:37.250 --> 00:00:41.488
+We compute drag from pressure and wall shear.
+Opposite errors can cancel.
+
+7
+00:00:43.125 --> 00:00:50.665
+Taking magnitudes first, by part or by cell, reveals how
+much cancels between parts and how much cancels within them.
+
+8
+00:00:51.250 --> 00:00:55.105
+We test nine predictors on DrivAerStar and DrivAerML.
+
+9
+00:00:56.500 --> 00:01:00.603
+Pressure was harder to predict at the
+wheels in all eighteen evaluations.
+
+10
+00:01:00.603 --> 00:01:06.655
+The typical error there was twenty-one to seventy-nine
+percent higher than over the whole surface.
+
+11
+00:01:07.500 --> 00:01:13.489
+Take this car. GeoTransolver predicts its total
+drag more accurately than Transolver does.
+
+12
+00:01:15.500 --> 00:01:20.499
+It underestimates drag at the rear base and wheels,
+and overestimates it underneath.
+
+13
+00:01:22.249 --> 00:01:23.934
+Those errors partly cancel.
+
+14
+00:01:26.000 --> 00:01:29.121
+Add the size of each part's error, and the ranking flips.
+
+15
+00:01:29.121 --> 00:01:33.754
+Across forty-eight cars, we counted
+three hundred and eight such reversals.
+
+16
+00:01:37.000 --> 00:01:42.961
+Can that diagnosis guide training? We emphasize
+wheel pressure, then check the force on the wheels.
+
+17
+00:01:42.961 --> 00:01:49.318
+Each bar compares wheel-force error with ordinary
+continued training on the same fourteen hundred cars.
+
+18
+00:01:51.500 --> 00:01:55.088
+First, a whole-car average can
+hide pressure errors at the wheels.
+
+19
+00:01:56.625 --> 00:02:01.374
+Second, errors on different parts can
+cancel and change which model ranks first.
+
+20
+00:02:01.875 --> 00:02:06.275
+Finally, training on wheel pressure can
+also improve the predicted wheel load.
+
+21
+00:02:09.000 --> 00:02:10.320
+Thank you for watching.

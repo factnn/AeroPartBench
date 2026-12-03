@@ -2,7 +2,7 @@
 
 ![AeroPartBench 汽车气动区域评估与训练项目封面，包含车辆压力误差图和机构标志](assets/aeropartbench-banner.png)
 
-[English](README.md) · [快速开始](#快速开始)
+[论文](https://arxiv.org/abs/2612.04313) · [English](README.md) · [快速开始](#快速开始)
 
 给 PyTorch 气动预测模型加上指定部件的压力损失，并评估该部件的压力和力误差。
 
@@ -123,6 +123,20 @@ aeropartbench score vehicle.npz --dataset star --units Pa --output vehicle_score
 | [`tests/`](tests/) | 单元测试 |
 
 运行 `python -m unittest discover -s tests -v` 检查环境。
+
+## 引用
+
+```bibtex
+@misc{zang2026aeropartbencherrordilutioncancellation,
+  title = {AeroPartBench: Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics},
+  author = {Peiyu Zang and Chenheng Xu and Yixin Zhu},
+  year = {2026},
+  eprint = {2612.04313},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2612.04313}
+}
+```
 
 ## 许可证
 

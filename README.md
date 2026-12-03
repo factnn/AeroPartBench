@@ -2,7 +2,7 @@
 
 ![AeroPartBench cover featuring vehicle pressure errors and institutional logos](assets/aeropartbench-banner.png)
 
-[简体中文](README_CN.md) · [Quick start](#quick-start)
+[Paper](https://arxiv.org/abs/2612.04313) · [简体中文](README_CN.md) · [Quick start](#quick-start)
 
 Add a region-specific pressure loss to a PyTorch aerodynamic model and measure
 the resulting changes in pressure and force errors on vehicle components.
@@ -137,6 +137,20 @@ The [data guide](docs/datasets.md) lists the VTK fields and prediction arrays.
 | [`tests/`](tests/) | Unit tests |
 
 Run the checks with `python -m unittest discover -s tests -v`.
+
+## Citation
+
+```bibtex
+@misc{zang2026aeropartbencherrordilutioncancellation,
+  title = {AeroPartBench: Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics},
+  author = {Peiyu Zang and Chenheng Xu and Yixin Zhu},
+  year = {2026},
+  eprint = {2612.04313},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2612.04313}
+}
+```
 
 ## License
 
